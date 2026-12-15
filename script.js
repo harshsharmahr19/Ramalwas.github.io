@@ -16,6 +16,11 @@ const year=document.getElementById('year');
 if(year) year.textContent=new Date().getFullYear();
 const video=document.querySelector('.hero-video');
 if(video){
-  const promise=video.play();
-  if(promise&&typeof promise.catch==='function') promise.catch(()=>{});
+  video.controls=false;
+  video.muted=true;
+  video.loop=true;
+  video.playsInline=true;
+  const keepPlaying=()=>{if(video.paused){const attempt=video.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});}};
+  keepPlaying();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepPlaying();});
 }
